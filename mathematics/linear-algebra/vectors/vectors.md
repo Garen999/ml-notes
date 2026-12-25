@@ -1,7 +1,7 @@
 ## Vector Norms
 A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
 
-### Vector Norm Properties:
+### Properties:
 - ||x|| > 0 if x != 0
 - ||x|| = 0 if x = 0
 - |kx| = |k| . |x| for any scalar k
