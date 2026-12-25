@@ -1,51 +1,37 @@
-## What is a Vector?
-- A mathematical object with magnitude and direction
-- An ordered list of numbers where each number represents a feature
+## Vector Norms
+A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
+
+### Vector Norm Properties:
+- ||x|| > 0 if x != 0
+- ||x|| = 0 if x = 0
+- |kx| = |k| . |x| for any scalar k
+- |x + y| <= |x| + |y|
   
-## How are Vectors used in Machine Learning Models?
-- Input:
-  - All data must be converted into numerical form
-  - Organised as vectors so that models can process them efficiently
-- Model:
-  - Rely on vector and matrix operations
-  - Linear algebra operations help update model parameters and improve accuracy
-- Outputs:
-  - Can be numbers, categories or vectors
-  - Vectors are used for similarilty, clustering or further predictions
+### Mannhattan (or Taxicab) Norm
+$$\|\mathbf{v}\|_1 = \sum_i |v_i|$$
+Measures the magnitude of a vector by summing the absolute value of its components
 
-## Types of Vectors
-- Row Vector
-  - 1D array
-$$v = [1, 2, 3]$$
-- Column Vector
-  - 1D array
-$$\mathbf{v} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$$
-- Zero Vector
-  - All elements are zeros
-  - Used for solving optimisation problems and as the origin in vector spaces
-- Unit Vector
-  - Mgnitude 1
-  - Frequently used to denote direction
-  - |v| is the magnitude of v
-  $$u = \frac{v}{|v|}$$
-- Sparse Vector
-  - Primarily zeros
-  - Used for text analysis and recommendation systems
-- Dense Vector
-  - Primarily non-zero values
-  - Used for image processing and deep learning
+### Euclidean Norm
+$$\qquad \|\mathbf{v}\|_2 = \sqrt{\sum_i v_i^2}$$
+A measure of the magnitude of a vector, calculated as the square root of the sum of thhe squares of its components
 
-## What is the importance of Vectors in Machine Learning?
-- Feature Representation:
-  - Vectors are used to reprsent data points in numerical form
-- Distance and Similarity measures:
-  - Similarility between data points is normally calculated in machine learning by vector distance measures:
-    - Euclidean Distance
-      - Measure of straight line distance between 2 points
-  $$ d = \sqrt{(x^[2] )}
+### Infinity (or Max) Norm
+$$\qquad \|\mathbf{v}\|_\infty = \max_i |v_i|$$
+Measures the size of a vector by taking the largest absolute value among its components
 
-## Creating a Vector
-```
-import numpy as np
-vector = np.array([])
-```
+## Linear Indpendence
+A set of vectors are linearly independent if no vector in the set can be expressed as a linear combination of the other vectors in the set
+
+### Mathematical Definition
+Vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ are linearly independent when the only combination that vanishes is the trivial one:
+
+$$c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = 0 \implies c_1 = \cdots = c_k = 0$$
+
+Equivalently, none of them is a linear combination of the others.
+
+### Criteria
+For a set of vectors in n-dimensional space, create a matrix M with each column corresponding to a vector in the set
+
+Calculate M's determinant:
+- If it isn't zero the vectors are linearly independent 
+- If it is zero the vectors are linear dependent
