@@ -5,7 +5,8 @@ O (Zero or Null) is all zeros
 
 ## Trace of a Matrix
 The trace of a matrix is the sum of the diagonal elements in a square matrix
-$$\operatorname{tr}(A) = a_{11} + a_{22} + a_{33} + \cdots + a_{nn} \quad \text{or} \quad \operatorname{trace}(A) = \sum_{n=1}^{n} A_{nn}$$
+
+$tr(A) = a_{11} + a_{22} + a_{33} + \cdots + a_{nn} \quad \text{or} \quad trace(A) = \sum_{n=1}^{n} A_{nn}$
 
 ### Properties
 Considering two square matrices A and B of the same order (dimensions)

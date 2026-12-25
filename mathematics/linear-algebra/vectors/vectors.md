@@ -2,21 +2,24 @@
 A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
 
 ### Properties:
-- ||x|| > 0 if x != 0
+- $||x|| > 0$ if $x \neq 0$
 - ||x|| = 0 if x = 0
-- |kx| = |k| . |x| for any scalar k
-- |x + y| <= |x| + |y|
+- $|kx| = |k| \cdot |x|$ for any scalar k
+- $|x + y| \leq |x| + |y|$
   
 ### Mannhattan (or Taxicab) Norm
-$$\|\mathbf{v}\|_1 = \sum_i |v_i|$$
+$\|\mathbf{v}\|_1 = \sum_i |v_i|$
+
 Measures the magnitude of a vector by summing the absolute value of its components
 
 ### Euclidean Norm
-$$\qquad \|\mathbf{v}\|_2 = \sqrt{\sum_i v_i^2}$$
+$\qquad \|\mathbf{v}\|_2 = \sqrt{\sum_i v_i^2}$
+
 A measure of the magnitude of a vector, calculated as the square root of the sum of thhe squares of its components
 
 ### Infinity (or Max) Norm
-$$\qquad \|\mathbf{v}\|_\infty = \max_i |v_i|$$
+$\qquad \|\mathbf{v}\|_\infty = \max_i |v_i|$
+
 Measures the size of a vector by taking the largest absolute value among its components
 
 ## Linear Indpendence
@@ -25,7 +28,7 @@ A set of vectors are linearly independent if no vector in the set can be express
 ### Mathematical Definition
 Vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ are linearly independent when the only combination that vanishes is the trivial one:
 
-$$c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = 0 \implies c_1 = \cdots = c_k = 0$$
+$c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k = 0 \implies c_1 = \cdots = c_k = 0$
 
 Equivalently, none of them is a linear combination of the others.
 
