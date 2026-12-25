@@ -15,3 +15,5 @@ Considering two square matrices A and B of the same order (dimensions)
 - tr(AB) = tr(BA)
 - $tr(I_{n}) = n$
 - tr(O) = 0
+
+## Rank of a Matrix
