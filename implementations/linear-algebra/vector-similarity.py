@@ -10,6 +10,7 @@ movies = {
     "Movie E": np.array([0.3, 0.5, 0.4])
 }
 
+# adds 10 random movies to the dataset
 ascii_value = 70
 
 for i in range(10):
@@ -18,11 +19,26 @@ for i in range(10):
 
 # user's preference to each feature
 print("Rate How much you like each genre from 1-10")
+
 user_preferences = np.array([])
 
-user_preferences = np.append(user_preferences, int(input("Action: ")) / 10)
-user_preferences = np.append(user_preferences, int(input("Comedy: ")) / 10)
-user_preferences = np.append(user_preferences, int(input("Romance: ")) / 10)
+def input_validation(feature, features):
+    '''Recieves and validates user preferences'''
+    while True:
+        score = int(input(f"{feature}: "))
+
+        if score >= 1 and score <= 10:
+            break
+        else:
+            print("Enter a value between 1 and 10")
+    
+    features = np.append(features, score / 10)
+
+    return features
+
+user_preferences = input_validation("Action", user_preferences)
+user_preferences = input_validation("Comedy", user_preferences)
+user_preferences = input_validation("Romance", user_preferences)
 
 def euclidean_norm(vector):
     '''Calculates the Euclidean Norm of a vector'''
@@ -46,19 +62,27 @@ def dot_product(vector1, vector2):
 
 def normalise_vector(vector):
     '''Converts a vector into a unit vector'''
-    return vector / euclidean_norm(vector)
+    magnitude = euclidean_norm(vector)
+
+    if magnitude == 0:
+        return vector
+    else:
+        return vector / euclidean_norm(vector) 
 
 
-def cosine_similarity(vector1, vector2):
+def cosine_similarity(vector1, vector2, function_types):
     '''Caclulates the cosine similarity between two vectors'''
-    return dot_product(normalise_vector(vector1), normalise_vector(vector2))
+    if function_types == "custom":
+        return dot_product(normalise_vector(vector1), normalise_vector(vector2))
+    elif function_types == "built-in":
+        return np.dot(np.linalg.norm(vector1), np.linalg.norm(vector2))
 
 
 # assigns each movie its similarity to the user's preferences
 movie_similarities = {}
 
 for movie, features in movies.items():
-    movie_similarities[movie] = cosine_similarity(user_preferences, features)
+    movie_similarities[movie] = cosine_similarity(user_preferences, features, "built-in") # can swap between built-in and custom functions
 
 # creates a list for the movie names and a list for the the movie similarity to user's prefences values
 movie_names = list(movie_similarities.keys())
@@ -67,13 +91,13 @@ movie_preferences = list(movie_similarities.values())
 # sorts the movies by how close they are to the user's preferences
 sorted_indices = np.argsort(movie_preferences)
 sorted_indices_descending = np.flip(sorted_indices)
-sorted_movie_similarites = {movie_names[i]: movie_preferences[i] for i in sorted_indices_descending}
+sorted_movie_similarities = {movie_names[i]: movie_preferences[i] for i in sorted_indices_descending}
 
 rank = 1
 
 # outputs 
 print("Movie Recommendations")
 
-for movie_name, movie_preference in sorted_movie_similarites.items():
+for movie_name, movie_preference in sorted_movie_similarities.items():
     print(f"{rank}. {movie_name} - {movie_preference}")
     rank += 1
