@@ -1,10 +1,3 @@
-## Create Vector in Python
-```
-import numpy as np
-
-vector = np.array([170, 65])
-```
-
 ## Euclidean Distance
 Euclidean distance is the straight line distance between two points in a plane 
 
@@ -71,6 +64,8 @@ prod = np.cross(c, d)
 ## Vector Norms
 A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
 
+|v| and ||v|| can be used interchangably but ||v|| in preffered in linear algebra and machine learning to avoid ambiguity
+
 ### Properties
 - $||x|| > 0$ if $x \neq 0$
 - ||x|| = 0 if x = 0
@@ -92,6 +87,11 @@ $\qquad \|\mathbf{v}\|_\infty = \max_i |v_i|$
 
 Measures the size of a vector by taking the largest absolute value among its components
 
+## Unit Vector
+$\mathbf{u} = \frac{\mathbf{v}}{\|\mathbf{v}\|}$
+
+A unit vector is a vector of magnitude 1 that is commonly used to denote direction
+
 ## Linear Indpendence
 A set of vectors are linearly independent if no vector in the set can be expressed as a linear combination of the other vectors in the set
 
@@ -108,3 +108,61 @@ For a set of vectors in n-dimensional space, create a matrix M with each column 
 Calculate M's determinant:
 - If it isn't zero the vectors are linearly independent 
 - If it is zero the vectors are linear dependent
+
+## Python
+### Create Vector
+```
+import numpy as np
+
+vector = np.array([170, 65])
+```
+
+### Add a value to a Vector
+```
+import numpy as np
+
+vector = np.array([])
+
+vector = np.append(vector, 3) # this creates a new vector so you must assign it to the original vector
+```
+
+### Find Shape of Vector
+```
+import numpy as np
+
+vector = np.array([1, 2, 3])
+
+shape = vector.shape # this is a tuple of rows, columns
+```
+
+### Sort a list by value
+```
+import numpy as np
+
+dictionary = {A: 1, B: 5, C: 2, D: 4}
+
+keys = list(dictionary.keys())
+values = list(dictionary.values())
+
+idx = np.argsort(values)
+
+sorted_dictionary = {keys[i]: values[i] for i in idx}
+```
+
+### Generate Random Vector of floats from 0 to 1
+Choose size of vector
+```
+from numpy import random
+
+x = random.rand(2, 5)
+```
+
+### Generate Random Vector of integers
+Choose range of numbers that can be selected
+
+Choose size of width
+```
+from numpy import random
+
+x=random.randint(100, size=(2, 5))
+```
