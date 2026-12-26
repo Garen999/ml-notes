@@ -61,6 +61,15 @@ d = np.array([4, 5, 6])
 prod = np.cross(c, d)
 ```
 
+### Unit Vector
+```
+import numpy as np
+
+vector = np.array([1, 2, 3])
+
+unit_vector = np.linalg.norm(vector)
+```
+
 ## Vector Norms
 A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
 
