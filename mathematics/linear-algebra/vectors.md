@@ -149,6 +149,15 @@ idx = np.argsort(values)
 sorted_dictionary = {keys[i]: values[i] for i in idx}
 ```
 
+### Reverses the order of an array
+```
+import numpy as np
+
+array = np.arange(5)
+
+array = np.flip()
+```
+
 ### Generate Random Vector of floats from 0 to 1
 Choose size of vector
 ```

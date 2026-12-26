@@ -65,8 +65,9 @@ movie_names = list(movie_similarities.keys())
 movie_preferences = list(movie_similarities.values())
 
 # sorts the movies by how close they are to the user's preferences
-idx = np.argsort(movie_preferences)
-sorted_movie_similarites = {movie_names[i]: movie_preferences[i] for i in idx}
+sorted_indices = np.argsort(movie_preferences)
+sorted_indices_descending = np.flip(sorted_indices)
+sorted_movie_similarites = {movie_names[i]: movie_preferences[i] for i in sorted_indices_descending}
 
 rank = 1
 
