@@ -1,7 +1,77 @@
+## Create Vector in Python
+```
+import numpy as np
+
+vector = np.array([170, 65])
+```
+
+## Euclidean Distance
+Euclidean distance is the straight line distance between two points in a plane 
+
+### 2D
+$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+
+### nD
+$d = \sqrt{\sum_{i=1}^{n} (x_{2i} - x_{1i})^2}$
+
+## Cosine Similarity
+Cosine similarity measures the similarity between two non-zero vectors
+
+$(A, B) = \frac{A \cdot B}{\|A\| \times \|B\|}$
+
+Dissimilariy = 1 - Cosine similarity
+
+Cosine similarity is measured in $\theta$
+- if $\theta$ = 0, the two vectors overlap, proving they are similar
+- if $\theta$ = 90, the two vectors are dissimilar
+
+## Python Vector Operations
+
+### Vector Addition and Subtraction
+```
+import numpy as np
+
+a = np.array([2, 3])
+b = np.array([1, 4])
+
+add = a + b
+sub = a - b
+```
+
+### Scalar Multiplication
+```
+import numpy as np
+
+a = np.array([1, 2, 3])
+scalar = 3
+
+res = scalar * a
+```
+
+### Dot Product
+```
+import numpy as np
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+prod = np.dot(a, b)
+```
+
+### Cross Product
+```
+import numpy as np
+
+c = np.array([1, 2, 3])
+d = np.array([4, 5, 6])
+
+prod = np.cross(c, d)
+```
+
 ## Vector Norms
 A vector norm is a function that assigns a non-negative length to a vector in n-dimensional space
 
-### Properties:
+### Properties
 - $||x|| > 0$ if $x \neq 0$
 - ||x|| = 0 if x = 0
 - $|kx| = |k| \cdot |x|$ for any scalar k
