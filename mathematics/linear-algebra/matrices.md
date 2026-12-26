@@ -72,9 +72,7 @@ $AA^{-1} = I$
 
 For a $2 \times 2$ matrix:
 
-$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$
-
-$A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$
+$A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}, \qquad A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$
 
 ## Elementary Operations
 Elementary operations are reversible transformations that preserve rank
