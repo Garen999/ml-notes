@@ -26,6 +26,40 @@ def matrix_dimensions(matrix):
 
 def matrix_transpose(matrix):
     '''Transposes a matrix'''
-    pass
+    transposed_matrix = []
 
-print(matrix_transpose(movies))
+    for i in range(matrix.shape[1]):
+        transposed_matrix.append(matrix[:, i])
+
+    return np.array(transposed_matrix)
+
+
+def matrix_addition(matrix1, matrix2):
+    '''Adds two matrices together'''
+    if matrix1.shape == matrix2.shape:
+        return matrix1 + matrix2
+    else:
+        print("ERROR")
+
+
+def matrix_multiplication(matrix1, matrix2):
+    '''Multiplies two matrices together'''
+    product_matrix = []
+
+    if matrix1.shape[1] == matrix2.shape[0]:
+
+        for i in range(matrix1.shape[1]):
+
+            row = []
+
+            for j in range(matrix2.shape[0]):
+
+                row.append(np.dot(matrix2[i], matrix1[:, j]))
+
+            product_matrix.append(row)
+
+        return np.array(product_matrix)
+    else:
+        print("Error")
+
+print(matrix_multiplication(movies, user_preferences))
